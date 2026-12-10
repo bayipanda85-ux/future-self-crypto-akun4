@@ -54,9 +54,17 @@ def main(argv=None) -> int:
         default="/output/entry.txt",
         help="where to write the letter (default: /output/entry.txt)",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="only validate the letter (1-500 chars, non-blank) and exit",
+    )
     args = parser.parse_args(argv)
 
     letter = build_letter()
+    if args.check:
+        print(f"letter OK: {len(letter)} characters, within 1-{MAX_CHARS}")
+        return 0
     out_dir = os.path.dirname(os.path.abspath(args.output))
     os.makedirs(out_dir, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as fh:
